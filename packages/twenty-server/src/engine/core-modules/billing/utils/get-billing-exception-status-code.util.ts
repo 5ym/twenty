@@ -33,9 +33,10 @@ export const getBillingExceptionStatusCode = (
     case BillingExceptionCode.BILLING_ARRANGEMENT_OVERLAP:
     case BillingExceptionCode.BILLING_ARRANGEMENT_NOT_MANAGEABLE:
     case BillingExceptionCode.BILLING_ARRANGEMENT_SEAT_CAP_BELOW_MEMBERS:
+    case BillingExceptionCode.BILLING_CREDIT_ONE_TIME_TOP_UP_NOT_ALLOWED:
       return 400;
     case BillingExceptionCode.BILLING_SUBSCRIPTION_INACTIVE:
-    case BillingExceptionCode.BILLING_UPGRADE_INVOICE_PAYMENT_FAILED:
+    case BillingExceptionCode.BILLING_INVOICE_PAYMENT_FAILED:
     case BillingExceptionCode.BILLING_SEAT_LIMIT_REACHED:
       return 402;
     case BillingExceptionCode.BILLING_CUSTOMER_EVENT_WORKSPACE_NOT_FOUND:
@@ -51,7 +52,7 @@ export const getBillingExceptionStatusCode = (
     case BillingExceptionCode.BILLING_TOO_MUCH_SUBSCRIPTIONS_FOUND:
     case BillingExceptionCode.BILLING_SUBSCRIPTION_NOT_CANCELED:
     case BillingExceptionCode.BILLING_USAGE_UNAVAILABLE:
-    case BillingExceptionCode.BILLING_UPGRADE_INVOICE_VOID_FAILED:
+    case BillingExceptionCode.BILLING_INVOICE_VOID_FAILED:
     case BillingExceptionCode.BILLING_CREDIT_TOP_UP_NOT_GRANTED:
       return 500;
     default: {
