@@ -4,6 +4,7 @@ import { useRelevantRecordsGqlFields } from '@/object-record/record-field/hooks/
 import { useFindManyRecordIndexTableParams } from '@/object-record/record-index/hooks/useFindManyRecordIndexTableParams';
 import { recordIndexListPinnedFieldMetadataIdComponentState } from '@/object-record/record-index/states/recordIndexListPinnedFieldMetadataIdComponentState';
 import { recordIndexGroupFieldMetadataItemComponentState } from '@/object-record/record-index/states/recordIndexGroupFieldMetadataComponentState';
+import { getRecordIndexInboxThreadChannelStatusRecordGqlFields } from '@/object-record/record-index/utils/getRecordIndexInboxThreadChannelStatusRecordGqlFields';
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
 
 export const useRecordIndexTableQuery = (objectNameSingular: string) => {
@@ -40,7 +41,12 @@ export const useRecordIndexTableQuery = (objectNameSingular: string) => {
     refetch,
   } = useFindManyRecords({
     ...params,
-    recordGqlFields,
+    recordGqlFields: {
+      ...recordGqlFields,
+      ...getRecordIndexInboxThreadChannelStatusRecordGqlFields(
+        objectNameSingular,
+      ),
+    },
   });
 
   return {

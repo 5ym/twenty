@@ -8,6 +8,9 @@ import { recordIndexIsCompactComponentState } from '@/object-record/record-index
 import { recordIndexListPinnedFieldMetadataIdComponentState } from '@/object-record/record-index/states/recordIndexListPinnedFieldMetadataIdComponentState';
 import { RecordList } from '@/object-record/record-list/components/RecordList';
 import { getRecordIndexIdFromObjectNamePluralAndViewId } from '@/object-record/utils/getRecordIndexIdFromObjectNamePluralAndViewId';
+import { PageFocusId } from '@/types/PageFocusId';
+import { focusStackState } from '@/ui/utilities/focus/states/focusStackState';
+import { FocusComponentType } from '@/ui/utilities/focus/types/FocusComponentType';
 import { jotaiStore } from '@/ui/utilities/state/jotai/jotaiStore';
 import { ComponentDecorator } from 'twenty-ui/testing';
 import { EngineComponentKey } from '~/generated-metadata/graphql';
@@ -139,6 +142,29 @@ export const SelectsRecordsWithModifierClicks: Story = {
     await expect(rows[0]).toHaveAttribute('data-selected', 'true');
     await expect(rows[1]).toHaveAttribute('data-selected', 'true');
     await expect(rows[3]).toHaveAttribute('data-selected', 'false');
+
+    jotaiStore.set(focusStackState.atom, [
+      {
+        focusId: PageFocusId.RecordIndex,
+        componentInstance: {
+          componentType: FocusComponentType.PAGE,
+          componentInstanceId: PageFocusId.RecordIndex,
+        },
+        globalHotkeysConfig: {
+          enableGlobalHotkeysWithModifiers: true,
+          enableGlobalHotkeysConflictingWithKeyboard: true,
+        },
+      },
+    ]);
+
+    await userEvent.keyboard('{Meta>}a{/Meta}');
+
+    await waitFor(() =>
+      expect(rows[3]).toHaveAttribute('data-selected', 'true'),
+    );
+    for (const row of rows) {
+      await expect(row).toHaveAttribute('data-selected', 'true');
+    }
   },
 };
 
