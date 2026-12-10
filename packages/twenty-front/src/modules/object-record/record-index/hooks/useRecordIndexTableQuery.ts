@@ -7,7 +7,15 @@ import { recordIndexGroupFieldMetadataItemComponentState } from '@/object-record
 import { getRecordIndexInboxThreadChannelStatusRecordGqlFields } from '@/object-record/record-index/utils/getRecordIndexInboxThreadChannelStatusRecordGqlFields';
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
 
-export const useRecordIndexTableQuery = (objectNameSingular: string) => {
+type UseRecordIndexTableQueryArgs = {
+  objectNameSingular: string;
+  additionalFieldMetadataIds?: string[];
+};
+
+export const useRecordIndexTableQuery = ({
+  objectNameSingular,
+  additionalFieldMetadataIds = [],
+}: UseRecordIndexTableQueryArgs) => {
   const params = useFindManyRecordIndexTableParams(objectNameSingular);
 
   const { objectMetadataItem } = useObjectMetadataItem({
@@ -27,6 +35,7 @@ export const useRecordIndexTableQuery = (objectNameSingular: string) => {
     additionalFieldMetadataIds: [
       recordIndexGroupFieldMetadataItem?.id,
       recordIndexListPinnedFieldMetadataId,
+      ...additionalFieldMetadataIds,
     ],
   });
 
