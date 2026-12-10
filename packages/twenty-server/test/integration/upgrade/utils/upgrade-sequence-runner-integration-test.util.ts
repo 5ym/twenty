@@ -242,10 +242,10 @@ export const createUpgradeSequenceRunnerIntegrationTestModule = async ({
       {
         provide: WorkspaceVersionService,
         useValue: {
-          getUpgradableWorkspaceIds: jest
+          getProvisionedWorkspaceIds: jest
             .fn()
             .mockImplementation(async () => mockActiveWorkspaceIds),
-          hasUpgradableWorkspaces: jest
+          hasProvisionedWorkspaces: jest
             .fn()
             .mockImplementation(async () => mockActiveWorkspaceIds.length > 0),
         },

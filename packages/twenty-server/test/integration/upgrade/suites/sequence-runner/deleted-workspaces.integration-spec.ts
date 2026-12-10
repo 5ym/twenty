@@ -102,10 +102,10 @@ describe('UpgradeSequenceRunnerService — workspace deletion (integration)', ()
     jest
       .spyOn(
         context.module.get(WorkspaceVersionService),
-        'getUpgradableWorkspaceIds',
+        'getProvisionedWorkspaceIds',
       )
       .mockImplementation(async () =>
-        (await workspaceVersionService.getUpgradableWorkspaceIds()).filter(
+        (await workspaceVersionService.getProvisionedWorkspaceIds()).filter(
           (workspaceId) => [WS_3, WS_4].includes(workspaceId),
         ),
       );

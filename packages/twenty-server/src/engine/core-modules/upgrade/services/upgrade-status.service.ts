@@ -125,7 +125,7 @@ export class UpgradeStatusService {
   async getWorkspaceStatuses(
     filterWorkspaceIds?: string[],
   ): Promise<WorkspaceUpgradeStatus[]> {
-    const workspaces = await this.loadUpgradableWorkspaces(filterWorkspaceIds);
+    const workspaces = await this.loadProvisionedWorkspaces(filterWorkspaceIds);
 
     if (filterWorkspaceIds) {
       const foundIds = new Set(workspaces.map((workspace) => workspace.id));
@@ -383,7 +383,7 @@ export class UpgradeStatusService {
     };
   }
 
-  private async loadUpgradableWorkspaces(
+  private async loadProvisionedWorkspaces(
     workspaceIds?: string[],
   ): Promise<Pick<WorkspaceEntity, 'id' | 'displayName'>[]> {
     return this.workspaceRepository.find({

@@ -14,7 +14,7 @@ export class WorkspaceVersionService {
     private readonly workspaceRepository: Repository<WorkspaceEntity>,
   ) {}
 
-  async hasUpgradableWorkspaces(): Promise<boolean> {
+  async hasProvisionedWorkspaces(): Promise<boolean> {
     return this.workspaceRepository.exists({
       where: {
         activationStatus: activationStatusIn(
@@ -24,7 +24,7 @@ export class WorkspaceVersionService {
     });
   }
 
-  async getUpgradableWorkspaceIds({
+  async getProvisionedWorkspaceIds({
     startFromWorkspaceId,
     workspaceCountLimit,
     queryRunner,
