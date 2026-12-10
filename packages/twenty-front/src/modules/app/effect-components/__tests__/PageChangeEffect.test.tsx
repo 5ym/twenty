@@ -34,6 +34,8 @@ import { FocusComponentType } from '@/ui/utilities/focus/types/FocusComponentTyp
 import { jotaiStore } from '@/ui/utilities/state/jotai/jotaiStore';
 import { getJestMetadataAndApolloMocksWrapper } from '~/testing/jest/getJestMetadataAndApolloMocksWrapper';
 import { mockCurrentWorkspace } from '~/testing/mock-data/users';
+import { contextStoreEntryIdByInstanceIdFamilyState } from '@/context-store/states/contextStoreEntryIdByInstanceIdFamilyState';
+import { getPanePageScopedId } from '@/pane-page/utils/getPanePageScopedId';
 
 jest.mock('@/app/hooks/usePageChangeEffectNavigateLocation', () => ({
   usePageChangeEffectNavigateLocation: () => undefined,
@@ -445,6 +447,10 @@ describe('PageChangeEffect', () => {
 
     act(() => {
       jotaiStore.set(
+        contextStoreEntryIdByInstanceIdFamilyState.atomFamily('second'),
+        'second-pane-page-id',
+      );
+      jotaiStore.set(
         newRecordTitleCellToOpenState.atom,
         newRecordTitleCellToOpen,
       );
@@ -457,15 +463,25 @@ describe('PageChangeEffect', () => {
       expect(
         jotaiStore.get(
           isTitleCellInEditModeComponentState.atomFamily({
-            instanceId: getRecordFieldInputInstanceId({
-              ...newRecordTitleCellToOpen,
-              prefix: RecordTitleCellContainerType.PageHeader,
+            instanceId: getPanePageScopedId({
+              id: getRecordFieldInputInstanceId({
+                ...newRecordTitleCellToOpen,
+                prefix: RecordTitleCellContainerType.PageHeader,
+              }),
+              panePageId: 'second-pane-page-id',
             }),
           }),
         ),
       ).toBe(true);
     });
     expect(jotaiStore.get(newRecordTitleCellToOpenState.atom)).toBeNull();
+
+    act(() => {
+      jotaiStore.set(
+        contextStoreEntryIdByInstanceIdFamilyState.atomFamily('second'),
+        null,
+      );
+    });
   });
 
   it('should type / and @ into a settings field instead of opening the side panel', async () => {
