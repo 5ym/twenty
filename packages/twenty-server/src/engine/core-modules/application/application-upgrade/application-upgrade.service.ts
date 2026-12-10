@@ -99,7 +99,7 @@ export class ApplicationUpgradeService {
     );
 
     const provisionedWorkspaceIds = new Set(
-      await this.workspaceVersionService.getProvisionedWorkspaceIds(),
+      await this.workspaceVersionService.getUpgradableWorkspaceIds(),
     );
 
     const provisionedApplications = outdatedApplications.filter((application) =>

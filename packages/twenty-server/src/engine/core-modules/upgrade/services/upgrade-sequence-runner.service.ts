@@ -81,7 +81,7 @@ export class UpgradeSequenceRunnerService {
     options: ParsedUpgradeCommandOptions;
   }): Promise<UpgradeSequenceRunnerReport> {
     let allProvisionedWorkspaceIds =
-      await this.workspaceVersionService.getProvisionedWorkspaceIds();
+      await this.workspaceVersionService.getUpgradableWorkspaceIds();
 
     const startCursor = await this.resolveStartCursor({
       sequence,
@@ -231,7 +231,7 @@ export class UpgradeSequenceRunnerService {
 
       // A workspace segment can outlive workspace deletion and cleanup jobs.
       const remainingProvisionedWorkspaceIds = new Set(
-        await this.workspaceVersionService.getProvisionedWorkspaceIds(),
+        await this.workspaceVersionService.getUpgradableWorkspaceIds(),
       );
 
       allProvisionedWorkspaceIds = allProvisionedWorkspaceIds.filter(

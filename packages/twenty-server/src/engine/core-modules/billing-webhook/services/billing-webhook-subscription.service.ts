@@ -268,6 +268,7 @@ export class BillingWebhookSubscriptionService {
           case WorkspaceActivationStatus.CREATED:
           case WorkspaceActivationStatus.ONGOING_CREATION:
           case WorkspaceActivationStatus.INACTIVE:
+          case WorkspaceActivationStatus.POOLED:
             break;
           default:
             assertUnreachable(refreshedWorkspace.activationStatus);

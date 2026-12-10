@@ -7259,6 +7259,7 @@ enum WorkspaceActivationStatus {
   INACTIVE
   ONGOING_CREATION
   PENDING_CREATION
+  POOLED
   SUSPENDED
 }
 

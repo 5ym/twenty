@@ -2,7 +2,6 @@ import { Injectable, Logger } from '@nestjs/common';
 
 import { UpgradeHealthEnum } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
-import { PROVISIONED_WORKSPACE_ACTIVATION_STATUSES } from 'twenty-shared/workspace';
 
 import { InjectRepository } from '@nestjs/typeorm';
 import { TWENTY_CROSS_UPGRADE_SUPPORTED_VERSIONS } from 'src/engine/core-modules/upgrade/constants/twenty-cross-upgrade-supported-version.constant';
@@ -18,6 +17,7 @@ import {
 
 import { activationStatusIn } from 'src/database/commands/command-runners/utils/activation-status-in.util';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
+import { UPGRADABLE_WORKSPACE_ACTIVATION_STATUSES } from 'src/engine/workspace-manager/workspace-version/constants/upgradable-workspace-activation-statuses.constant';
 import { In, Repository } from 'typeorm';
 
 export type LatestUpgradeCommand = UpgradeCursor & {
@@ -125,7 +125,7 @@ export class UpgradeStatusService {
   async getWorkspaceStatuses(
     filterWorkspaceIds?: string[],
   ): Promise<WorkspaceUpgradeStatus[]> {
-    const workspaces = await this.loadProvisionedWorkspaces(filterWorkspaceIds);
+    const workspaces = await this.loadUpgradableWorkspaces(filterWorkspaceIds);
 
     if (filterWorkspaceIds) {
       const foundIds = new Set(workspaces.map((workspace) => workspace.id));
@@ -383,7 +383,7 @@ export class UpgradeStatusService {
     };
   }
 
-  private async loadProvisionedWorkspaces(
+  private async loadUpgradableWorkspaces(
     workspaceIds?: string[],
   ): Promise<Pick<WorkspaceEntity, 'id' | 'displayName'>[]> {
     return this.workspaceRepository.find({
@@ -393,7 +393,7 @@ export class UpgradeStatusService {
           ? { id: In(workspaceIds) }
           : {}),
         activationStatus: activationStatusIn(
-          PROVISIONED_WORKSPACE_ACTIVATION_STATUSES,
+          UPGRADABLE_WORKSPACE_ACTIVATION_STATUSES,
         ),
       },
       order: { id: 'ASC' },

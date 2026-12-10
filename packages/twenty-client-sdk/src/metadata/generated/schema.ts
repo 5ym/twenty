@@ -14869,6 +14869,7 @@ export const enumWorkspaceActivationStatus = {
    INACTIVE: 'INACTIVE' as const,
    ONGOING_CREATION: 'ONGOING_CREATION' as const,
    PENDING_CREATION: 'PENDING_CREATION' as const,
+   POOLED: 'POOLED' as const,
    SUSPENDED: 'SUSPENDED' as const
 }
 
