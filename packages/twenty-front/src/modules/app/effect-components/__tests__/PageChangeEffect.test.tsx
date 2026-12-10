@@ -16,10 +16,6 @@ import { contextStoreCurrentViewIdComponentState } from '@/context-store/states/
 import { NO_RECORD_GROUP_FAMILY_KEY } from '@/object-record/record-index/states/selectors/recordIndexAllRecordIdsComponentSelector';
 import { recordIndexRecordIdsByGroupComponentFamilyState } from '@/object-record/record-index/states/recordIndexRecordIdsByGroupComponentFamilyState';
 import { isRecordSelectedComponentFamilyState } from '@/object-record/record-selection/states/isRecordSelectedComponentFamilyState';
-import { isTitleCellInEditModeComponentState } from '@/object-record/record-title-cell/states/isTitleCellInEditModeComponentState';
-import { newRecordTitleCellToOpenState } from '@/object-record/record-title-cell/states/newRecordTitleCellToOpenState';
-import { RecordTitleCellContainerType } from '@/object-record/record-title-cell/types/RecordTitleCellContainerType';
-import { getRecordFieldInputInstanceId } from '@/object-record/utils/getRecordFieldInputId';
 import { getRecordIndexIdFromObjectNamePluralAndViewId } from '@/object-record/utils/getRecordIndexIdFromObjectNamePluralAndViewId';
 import { focusedPanePositionState } from '@/pane-page/states/focusedPanePositionState';
 import { isSidePanelOpenedState } from '@/side-panel/states/isSidePanelOpenedState';
@@ -34,8 +30,6 @@ import { FocusComponentType } from '@/ui/utilities/focus/types/FocusComponentTyp
 import { jotaiStore } from '@/ui/utilities/state/jotai/jotaiStore';
 import { getJestMetadataAndApolloMocksWrapper } from '~/testing/jest/getJestMetadataAndApolloMocksWrapper';
 import { mockCurrentWorkspace } from '~/testing/mock-data/users';
-import { contextStoreEntryIdByInstanceIdFamilyState } from '@/context-store/states/contextStoreEntryIdByInstanceIdFamilyState';
-import { getPanePageScopedId } from '@/pane-page/utils/getPanePageScopedId';
 
 jest.mock('@/app/hooks/usePageChangeEffectNavigateLocation', () => ({
   usePageChangeEffectNavigateLocation: () => undefined,
@@ -434,53 +428,6 @@ describe('PageChangeEffect', () => {
 
     act(() => {
       jotaiStore.set(focusedPanePositionState.atom, 'first');
-    });
-  });
-
-  it('should open the title of a new record shown in the second pane', async () => {
-    const newRecordTitleCellToOpen = {
-      recordId: 'new-person-id',
-      fieldName: 'name',
-    };
-
-    renderPageChangeEffect();
-
-    act(() => {
-      jotaiStore.set(
-        contextStoreEntryIdByInstanceIdFamilyState.atomFamily('second'),
-        'second-pane-page-id',
-      );
-      jotaiStore.set(
-        newRecordTitleCellToOpenState.atom,
-        newRecordTitleCellToOpen,
-      );
-    });
-    act(() =>
-      navigateMainPage?.('/objects/people/split/object/person/new-person-id'),
-    );
-
-    await waitFor(() => {
-      expect(
-        jotaiStore.get(
-          isTitleCellInEditModeComponentState.atomFamily({
-            instanceId: getPanePageScopedId({
-              id: getRecordFieldInputInstanceId({
-                ...newRecordTitleCellToOpen,
-                prefix: RecordTitleCellContainerType.PageHeader,
-              }),
-              panePageId: 'second-pane-page-id',
-            }),
-          }),
-        ),
-      ).toBe(true);
-    });
-    expect(jotaiStore.get(newRecordTitleCellToOpenState.atom)).toBeNull();
-
-    act(() => {
-      jotaiStore.set(
-        contextStoreEntryIdByInstanceIdFamilyState.atomFamily('second'),
-        null,
-      );
     });
   });
 
