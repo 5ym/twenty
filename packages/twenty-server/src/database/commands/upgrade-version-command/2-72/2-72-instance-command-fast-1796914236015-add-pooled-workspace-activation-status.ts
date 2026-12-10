@@ -15,7 +15,7 @@ export class AddPooledWorkspaceActivationStatusFastInstanceCommand
 
   public async down(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(
-      `UPDATE "core"."workspace" SET "activationStatus" = 'INACTIVE' WHERE "activationStatus" = 'POOLED'`,
+      `UPDATE "core"."workspace" SET "activationStatus" = 'SUSPENDED' WHERE "activationStatus" = 'POOLED'`,
     );
     await queryRunner.query(
       'ALTER TABLE "core"."workspace" DROP CONSTRAINT "onboarded_workspace_requires_default_role"',
